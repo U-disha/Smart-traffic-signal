@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru Transit Hub - Smart Commute Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-route"></i>
+                <h1>Bengaluru Transit Hub</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#routes" class="nav-link">Routes</a>
+                <a href="#live-updates" class="nav-link">Live Updates</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Smart Transit Solutions for Bengaluru</h2>
+                    <p>Get real-time bus, metro, and traffic information to plan your perfect commute</p>
+                    
+                    <!-- Route Planner -->
+                    <div class="route-planner">
+                        <h3><i class="fas fa-map-marked-alt"></i> Plan Your Journey</h3>
+                        <form id="route-form" class="route-form">
+                            <div class="input-group">
+                                <div class="input-field">
+                                    <i class="fas fa-circle start-icon"></i>
+                                    <input type="text" id="from-location" placeholder="From (e.g., Koramangala)" required>
+                                </div>
+                                <button type="button" class="swap-btn" id="swap-locations">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                                <div class="input-field">
+                                    <i class="fas fa-map-pin end-icon"></i>
+                                    <input type="text" id="to-location" placeholder="To (e.g., Electronic City)" required>
+                                </div>
+                            </div>
+                            
+                            <div class="options-row">
+                                <div class="transport-modes">
+                                    <label class="mode-option">
+                                        <input type="checkbox" name="transport" value="bus" checked>
+                                        <span class="mode-icon"><i class="fas fa-bus"></i></span>
+                                        <span>Bus</span>
+                                    </label>
+                                    <label class="mode-option">
+                                        <input type="checkbox" name="transport" value="metro" checked>
+                                        <span class="mode-icon"><i class="fas fa-subway"></i></span>
+                                        <span>Metro</span>
+                                    </label>
+                                    <label class="mode-option">
+                                        <input type="checkbox" name="transport" value="auto">
+                                        <span class="mode-icon"><i class="fas fa-taxi"></i></span>
+                                        <span>Auto</span>
+                                    </label>
+                                </div>
+                                
+                                <select id="route-preference" class="preference-select">
+                                    <option value="fastest">Fastest Route</option>
+                                    <option value="cheapest">Cheapest Route</option>
+                                    <option value="least-transfers">Least Transfers</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="search-btn">
+                                <i class="fas fa-search"></i>
+                                Find Best Routes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Updates Section -->
+        <section id="live-updates" class="live-updates">
+            <div class="container">
+                <h2><i class="fas fa-broadcast-tower"></i> Live Transit Updates</h2>
+                
+                <div class="updates-grid">
+                    <!-- Traffic Status -->
+                    <div class="update-card traffic-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-traffic-light"></i> Traffic Status</h3>
+                            <span class="status-badge moderate">Moderate</span>
+                        </div>
+                        <div class="traffic-routes" id="traffic-updates">
+                            <div class="traffic-item">
+                                <span class="route-name">Outer Ring Road</span>
+                                <span class="traffic-level heavy">Heavy Traffic</span>
+                            </div>
+                            <div class="traffic-item">
+                                <span class="route-name">Hosur Road</span>
+                                <span class="traffic-level moderate">Moderate Traffic</span>
+                            </div>
+                            <div class="traffic-item">
+                                <span class="route-name">Bannerghatta Road</span>
+                                <span class="traffic-level light">Light Traffic</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metro Status -->
+                    <div class="update-card metro-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-subway"></i> Metro Status</h3>
+                            <span class="status-badge operational">Operational</span>
+                        </div>
+                        <div class="metro-lines" id="metro-updates">
+                            <div class="metro-item">
+                                <span class="line-color purple"></span>
+                                <span class="line-name">Purple Line</span>
+                                <span class="line-status">On Time</span>
+                            </div>
+                            <div class="metro-item">
+                                <span class="line-color green"></span>
+                                <span class="line-name">Green Line</span>
+                                <span class="line-status">2 min delay</span>
+                            </div>
+                            <div class="metro-item">
+                                <span class="line-color blue"></span>
+                                <span class="line-name">Blue Line</span>
+                                <span class="line-status">On Time</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bus Updates -->
+                    <div class="update-card bus-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bus"></i> Bus Updates</h3>
+                            <span class="status-badge operational">Active</span>
+                        </div>
+                        <div class="bus-updates" id="bus-updates">
+                            <div class="bus-item">
+                                <span class="bus-number">335E</span>
+                                <span class="bus-route">Silk Board - Whitefield</span>
+                                <span class="bus-eta">5 min</span>
+                            </div>
+                            <div class="bus-item">
+                                <span class="bus-number">500K</span>
+                                <span class="bus-route">Kempegowda Bus Station</span>
+                                <span class="bus-eta">12 min</span>
+                            </div>
+                            <div class="bus-item">
+                                <span class="bus-number">201</span>
+                                <span class="bus-route">Shivajinagar - Electronic City</span>
+                                <span class="bus-eta">8 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Route Results Section -->
+        <section id="routes" class="route-results" style="display: none;">
+            <div class="container">
+                <h2><i class="fas fa-route"></i> Recommended Routes</h2>
+                <div id="route-results-container" class="routes-container">
+                    <!-- Route results will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <h2><i class="fas fa-map"></i> Interactive Transit Map</h2>
+                <div id="transit-map" class="transit-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Interactive map will load here</p>
+                        <small>Showing bus routes, metro lines, and real-time traffic</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose Bengaluru Transit Hub?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Real-Time Updates</h3>
+                        <p>Get live information about bus arrivals, metro schedules, and traffic conditions</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h3>Smart Route Planning</h3>
+                        <p>AI-powered route optimization considering traffic, cost, and time preferences</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Responsive design that works perfectly on all devices and screen sizes</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Predictive Analytics</h3>
+                        <p>Learn from traffic patterns to suggest the best travel times</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Bengaluru Transit Hub</h3>
+                    <p>Making commuting in Bengaluru smarter and more efficient</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#routes">Routes</a></li>
+                        <li><a href="#live-updates">Live Updates</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@bengalurutransit.com</p>
+                    <p>Phone: +91 80 1234 5678</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bengaluru Transit Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
